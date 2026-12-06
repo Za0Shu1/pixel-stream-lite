@@ -1,0 +1,17 @@
+{
+  "uePackagePath": "",
+  "httpPort": 8180,
+  "streamerPort": 8898,
+  "autoRestartUE": false,
+  "playerMode": "single",
+  "ueSignallingHost": "127.0.0.1",
+  "ueArguments": [
+    "-RenderOffscreen",
+    "-ForceRes",
+    "-ResX=1920",
+    "-ResY=1080",
+    "-PixelStreamingWebRTCFps=30",
+    "-AudioMixer",
+    "-Unattended"
+  ]
+}

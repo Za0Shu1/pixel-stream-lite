@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pixel Streaming</title>
+  <style>
+    body { margin: 0; background: #101114; color: #f2f3f6; font: 16px system-ui, sans-serif; }
+    #player { position: fixed; inset: 0; overflow: hidden; }
+    #player video { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .controls { position: fixed; right: 1rem; bottom: 1rem; left: 1rem; display: flex; justify-content: center; pointer-events: none; }
+    .controls > * { padding: .6rem .9rem; border: 1px solid #5d6470; border-radius: .4rem; background: #22262e; pointer-events: auto; }
+    button { color: inherit; font: inherit; cursor: pointer; }
+    [hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <main id="player" aria-label="Pixel Streaming 播放区域"></main>
+  <div class="controls">
+    <span id="status" role="status">正在连接…</span>
+    <button id="play" type="button" hidden>点击播放</button>
+    <button id="audio" type="button" hidden>开启声音</button>
+  </div>
+  <script src="./app.js"></script>
+  <script>
+    const signallingUrl = location.protocol === 'file:'
+      ? 'ws://127.0.0.1:8180'
+      : (location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host;
+    const player = new PixelStreamingPlayer({ container: document.querySelector('#player'), signallingUrl });
+    const status = document.querySelector('#status');
+    const play = document.querySelector('#play');
+    const audio = document.querySelector('#audio');
+    let muted = true;
+
+    function showStatus(message) {
+      status.hidden = !message;
+      status.textContent = message;
+      play.hidden = true;
+      audio.hidden = true;
+    }
+
+    play.addEventListener('click', () => player.play());
+    audio.addEventListener('click', () => {
+      muted = !muted;
+      player.setMuted(muted);
+      audio.textContent = muted ? '开启声音' : '静音';
+    });
+    player.on('connected', () => {
+      showStatus('');
+      audio.hidden = false;
+    });
+    player.on('playrejected', () => {
+      showStatus('');
+      play.hidden = false;
+    });
+    player.on('disconnected', () => showStatus('连接已断开，正在重连…'));
+    player.on('error', () => showStatus('连接失败，正在重连…'));
+    player.on('ueExited', () => showStatus('UE 已退出。重新启动 UE 后请刷新页面。'));
+    player.connect();
+  </script>
+</body>
+</html>

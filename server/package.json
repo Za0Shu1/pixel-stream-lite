@@ -1,0 +1,14 @@
+{
+  "name": "pixel-streaming-server",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "build": "esbuild player.js --bundle --outfile=../web/app.js"
+  },
+  "dependencies": {
+    "@epicgames-ps/lib-pixelstreamingfrontend-ue5.4": "^1.1.6",
+    "esbuild": "^0.28.2",
+    "ws": "^8.18.0"
+  }
+}

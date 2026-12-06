@@ -1,0 +1,13 @@
+/ue/
+/local/
+/.reference/
+/.agents/
+/server/node_modules/
+/diagnostics/
+/logs/
+*.log
+*.rar
+*.zip
+*.7z
+.DS_Store
+Thumbs.db
